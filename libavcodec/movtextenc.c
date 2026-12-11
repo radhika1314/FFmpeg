@@ -47,7 +47,7 @@
 #define DEFAULT_STYLE_FLAG     0x00
 
 #define BGR_TO_RGB(c) (((c) & 0xff) << 16 | ((c) & 0xff00) | (((uint32_t)(c) >> 16) & 0xff))
-#define FONTSIZE_SCALE(s,fs) ((fs) * (s)->font_scale_factor + 0.5)
+#define FONTSIZE_SCALE(s,fs) ((int)av_clipd((fs) * (s)->font_scale_factor + 0.5, 0, UINT8_MAX))
 #define av_bprint_append_any(buf, data, size)   av_bprint_append_data(buf, ((const char*)data), size)
 
 typedef struct {
